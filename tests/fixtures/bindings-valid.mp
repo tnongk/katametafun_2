@@ -1,0 +1,32 @@
+% §11.1: delimiters / let / save の適格例
+delimiters zz yy;
+pair P;
+P := zz 2,3 yy;
+show P;
+delimiters ();
+def showsq(expr x) = show x * x; enddef;
+let sq = showsq;
+def showsq(expr x) = show x + 100; enddef;
+sq(5);
+let relax = \;
+relax;
+numeric m;
+m := relax 7;
+show m;
+def showa = show 1; enddef;
+def showb = show 2; enddef;
+begingroup
+save showa;
+let showa = showb;
+showa;
+endgroup;
+showa;
+def -- = {curl 1}..{curl 1} enddef;
+def --- = .. tension 1 .. enddef;
+draw (0,0) -- (1,1);
+draw (0,0) --- (1,1);
+primarydef a plusx b = a + b enddef;
+show 1 plusx 2;
+def gobble primary g = enddef;
+primarydef g gobbled gg = enddef;
+numeric nn; nn := 5 gobbled 6 + 7; show nn;
