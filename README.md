@@ -13,7 +13,7 @@ LuaMetaTeX の Lua で通常の MetaPost 原文に対して構文と既存の値
 
 入力には既存の `.mp` を使い、MPLIB で実行する場合は入力のバイト列をそのまま渡します。精密型（Point / Vector 等）は通常の MetaPost の検査が成立した後の任意の拡張として扱います。
 
-計画と段階は [MetaPost 静的検査計画](./書/MetaPost静的検査計画.md) を参照してください。点・向量・長さ・角度などの精密型を検査し、型消去する旧版はこちらです。[旧かたメタファン](https://github.com/tnongk/katametafun)
+計画と段階は [MetaPost 静的検査計画](./書/MetaPost静的検査計画.md) を参照してください。点・向量・長さ・角度などの精密型を検査し、型消去する旧版はこちらです。[旧かたメタファン](https://github.com/tnongk/katametafun_1)
 
 ## 判定
 
@@ -99,6 +99,8 @@ nix-shell --pure --run 'bash scripts/test-mplib-contrast.sh'
 ```
 
 単体・CLI 試験は LuaMetaTeX で実行します（内部識別子が日本語のため）。MPLIB 対照試験は ConTeXt の `\startMPcode` 経由で、適格例が PDF を生成し不適格例が MPLIB エラーになることを確認します。同じ試験一式が GitHub Actions でも実行されます。`shell.nix` は nixpkgs の特定リビジョンに固定されています。
+
+試験には MetaPost 配布物の [`plain.mp`](./tests/fixtures/plain.mp)（[冒頭の抜粋](./tests/fixtures/plain_head.mp)を含む）と [`boxes.mp`](./tests/fixtures/boxes.mp) を使用しており、両ファイルの冒頭に `Public domain` と明記されています。
 
 ## 開発環境
 
